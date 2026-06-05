@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+{% block title %}爆款案例 — 星野传媒工作室{% endblock %}
+{% block nav_cases %}active{% endblock %}
+
+{% block content %}
+
+<section class="page-banner">
+  <div class="container">
+    <h1>爆款案例</h1>
+    <p>真实数据可查，凸显转化能力</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="cases-detail-grid">
+      {% for case in cases %}
+      <div class="case-detail-card">
+        <div class="case-detail-media">
+          {% if case.video %}
+          <video class="case-video case-video-lg" controls playsinline preload="metadata">
+            <source src="{{ url_for('static', filename=case.video) }}" type="video/mp4">
+          </video>
+          {% else %}
+          <div class="case-placeholder case-placeholder-lg">
+            <span class="case-play">▶</span>
+          </div>
+          {% endif %}
+          <span class="case-brand-tag">{{ case.brand }}</span>
+        </div>
+        <div class="case-detail-info">
+          <span class="case-tag">{{ case.tag }}</span>
+          <h2>{{ case.title }}</h2>
+          <p>{{ case.desc }}</p>
+          <div class="case-data case-data-lg">
+            {% for key, val in case.data.items() %}
+            <div class="case-data-item">
+              <span class="data-value">{{ val }}</span>
+              <span class="data-label">{{ key }}</span>
+            </div>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section-light-bg">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">合作品牌</span>
+      <h2 class="section-title">长期合作知名大健康品牌</h2>
+    </div>
+    <div class="brands-grid">
+      {% for brand in brands %}
+      <div class="brand-item">
+        <img src="{{ url_for('static', filename=brand.logo) }}" alt="{{ brand.name }}" class="brand-logo">
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

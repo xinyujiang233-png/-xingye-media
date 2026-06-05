@@ -1,0 +1,84 @@
+{% extends 'base.html' %}
+{% block title %}关于我们 — 星野传媒工作室{% endblock %}
+{% block nav_about %}active{% endblock %}
+
+{% block content %}
+
+<section class="page-banner">
+  <div class="container">
+    <h1>关于我们</h1>
+    <p>深耕大健康赛道 3 年，专注千川信息流短视频全案制作</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="about-intro">
+      <div class="about-text">
+        <h2>星野传媒工作室</h2>
+        <p>是专注大健康垂直领域的抖音千川信息流短视频制作团队，深耕赛道 3 年，只做大健康类目短视频内容创作与投流素材优化。</p>
+        <p>团队深耕千川审核逻辑与大健康行业传播规则，深谙保健品、护肤健康、私护护理、眼部养护等品类的内容合规要点与用户转化逻辑，区别于综合类传媒公司，做到<strong>垂直更专业、内容更合规、投放更精准</strong>。</p>
+        <p>三年来持续为一线大健康品牌输出爆款千川素材，累计产出数千条合规投流视频，多条视频突破百万播放、千单转化，凭借专业的内容能力、高效的交付速度、完善的售后保障，收获合作品牌 100% 好评。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-light-bg">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">团队与资源优势</h2>
+    </div>
+    <div class="about-resources">
+      <div class="resource-card">
+        <h3>🏢 全流程团队</h3>
+        <p>工作室配备专属脚本策划、实景拍摄、精剪包装、合规审片、模特对接全流程人员，无需客户对接多方渠道，一站式搞定所有素材制作环节。</p>
+      </div>
+      <div class="resource-card">
+        <h3>👥 海量模特资源</h3>
+        <p>自有海量优质模特资源，覆盖男女老少全年龄段，适配保健品科普、产品测评、日常种草、场景使用、痛点讲解等所有大健康拍摄场景，画面质感统一、出镜表现力强，适配千川投流审美。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 模特资源展示 -->
+<section class="section section-light-bg">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">模特资源</span>
+      <h2 class="section-title">自有海量签约模特</h2>
+      <p class="section-desc">覆盖青年、中年、老年、男女全年龄段，适配大健康所有拍摄场景</p>
+    </div>
+    <div class="model-gallery">
+      {% for img in model_images %}
+      <div class="model-item">
+        <img src="{{ url_for('static', filename=img) }}" alt="模特展示" loading="lazy" class="model-img">
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="about-mission">
+      <div class="mission-item">
+        <span class="mission-icon">🎯</span>
+        <h3>品牌定位</h3>
+        <p>深耕大健康赛道 3 年，专注抖音千川信息流短视频全案制作</p>
+      </div>
+      <div class="mission-item">
+        <span class="mission-icon">✨</span>
+        <h3>服务宗旨</h3>
+        <p>精准贴合千川审核规则、贴合用户痛点、助力品牌流量转化</p>
+      </div>
+      <div class="mission-item">
+        <span class="mission-icon">💎</span>
+        <h3>品牌 Slogan</h3>
+        <p>做大健康的有效传播</p>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

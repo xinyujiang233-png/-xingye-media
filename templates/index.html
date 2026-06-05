@@ -1,0 +1,221 @@
+{% extends 'base.html' %}
+{% block title %}星野传媒工作室 — 大健康千川短视频全案制作{% endblock %}
+{% block nav_home %}active{% endblock %}
+
+{% block content %}
+
+<!-- ==================== Banner ==================== -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-content">
+      <span class="hero-badge">专注大健康 · 深耕 3 年</span>
+      <h1 class="hero-title">专注大健康<br>千川信息流短视频制作</h1>
+      <p class="hero-desc">3 年垂直赛道深耕 · 知名品牌合作 · 7 天极速交付 · 包修改包过审</p>
+      <div class="hero-actions">
+        <a href="/contact" class="btn btn-primary">立即咨询</a>
+        <a href="/cases" class="btn btn-outline">查看案例</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 数据概况 ==================== -->
+<section class="stats-bar">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-item">
+        <span class="stat-number">3<small>年</small></span>
+        <span class="stat-label">大健康垂直深耕</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number">10<small>+</small></span>
+        <span class="stat-label">知名品牌合作</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number">1000<small>+</small></span>
+        <span class="stat-label">合规投流视频</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number">100<small>%</small></span>
+        <span class="stat-label">客户好评率</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 核心业务 ==================== -->
+<section class="section" id="services">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">核心业务</span>
+      <h2 class="section-title">三大业务板块，全流程一站式服务</h2>
+      <p class="section-desc">所有素材适配千川投放、符合平台审核规则、主打高转化</p>
+    </div>
+    <div class="services-grid">
+      {% for s in services %}
+      <div class="service-card">
+        <div class="service-icon">{{ s.icon }}</div>
+        <h3 class="service-title">{{ s.title }}</h3>
+        <p class="service-desc">{{ s.desc }}</p>
+        <ul class="service-features">
+          {% for f in s.features %}
+          <li>{{ f }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 爆款案例 ==================== -->
+<section class="section section-dark" id="cases">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag light">成功案例</span>
+      <h2 class="section-title white">爆款案例，数据说话</h2>
+      <p class="section-desc light">真实数据可查，凸显转化能力</p>
+    </div>
+    <div class="cases-grid">
+      {% for case in cases %}
+      <div class="case-card">
+        <div class="case-media">
+          {% if case.video %}
+          <video class="case-video" muted playsinline preload="metadata" poster="">
+            <source src="{{ url_for('static', filename=case.video) }}" type="video/mp4">
+          </video>
+          <button class="play-btn" onclick="togglePlay(this)">▶</button>
+          {% else %}
+          <div class="case-placeholder">
+            <span class="case-play">▶</span>
+          </div>
+          {% endif %}
+          <span class="case-brand-tag">{{ case.brand }}</span>
+        </div>
+        <div class="case-info">
+          <div class="case-tag">{{ case.tag }}</div>
+          <h3>{{ case.title }}</h3>
+          <p>{{ case.desc }}</p>
+          <div class="case-data">
+            {% for key, val in case.data.items() %}
+            <div class="case-data-item">
+              <span class="data-value">{{ val }}</span>
+              <span class="data-label">{{ key }}</span>
+            </div>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    <div class="section-cta">
+      <a href="/cases" class="btn btn-primary">查看更多案例</a>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 合作品牌 ==================== -->
+<section class="section section-brands">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">合作品牌</span>
+      <h2 class="section-title">长期合作知名大健康品牌</h2>
+    </div>
+    <div class="brands-grid">
+      {% for brand in brands %}
+      <div class="brand-item">
+        <img src="{{ url_for('static', filename=brand.logo) }}" alt="{{ brand.name }}" class="brand-logo">
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 核心优势 ==================== -->
+<section class="section section-light-bg">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">为什么选择我们</span>
+      <h2 class="section-title">核心服务优势</h2>
+    </div>
+    <div class="advantages-grid">
+      <div class="advantage-card">
+        <div class="advantage-number">01</div>
+        <h3>垂直赛道硬实力</h3>
+        <p>3 年只做大健康千川短视频，深耕类目审核规则、流量逻辑、用户痛点。累计服务十余个知名品牌，客户好评率 100%。</p>
+      </div>
+      <div class="advantage-card">
+        <div class="advantage-number">02</div>
+        <h3>全流程省心服务</h3>
+        <p>脚本策划 → 模特对接 → 场景拍摄 → AI 制作 → 后期精剪 → 合规审片 → 修改优化，一站式全包，客户零操心。</p>
+      </div>
+      <div class="advantage-card">
+        <div class="advantage-number">03</div>
+        <h3>极速交付时效</h3>
+        <p>标准化作业流程，素材交付周期严格把控不超过 7 天，急单可加急处理，满足品牌投流上新、节点营销的节奏需求。</p>
+      </div>
+      <div class="advantage-card">
+        <div class="advantage-number">04</div>
+        <h3>终身售后包过审</h3>
+        <p>专属审片团队提前筛查违规点，视频交付后遇到千川卡审、限流、违规提示，免费无条件修改直至成功过审，无二次收费。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 服务流程 ==================== -->
+<section class="section" id="process">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">服务流程</span>
+      <h2 class="section-title">六步标准化流程，高效交付</h2>
+    </div>
+    <div class="process-steps">
+      <div class="step">
+        <div class="step-circle">01</div>
+        <h4>需求对接</h4>
+        <p>确认品牌类目、产品卖点、投放人群、视频风格</p>
+      </div>
+      <div class="step-arrow">→</div>
+      <div class="step">
+        <div class="step-circle">02</div>
+        <h4>脚本定制</h4>
+        <p>专属策划输出合规千川脚本，客户确认定稿</p>
+      </div>
+      <div class="step-arrow">→</div>
+      <div class="step">
+        <div class="step-circle">03</div>
+        <h4>拍摄制作</h4>
+        <p>真人实拍 / AI 素材制作，全程标准化执行</p>
+      </div>
+      <div class="step-arrow">→</div>
+      <div class="step">
+        <div class="step-circle">04</div>
+        <h4>精剪包装</h4>
+        <p>后期调色、卡点、字幕、合规筛查、成片输出</p>
+      </div>
+      <div class="step-arrow">→</div>
+      <div class="step">
+        <div class="step-circle">05</div>
+        <h4>交付审片</h4>
+        <p>成片交付，客户初审验收</p>
+      </div>
+      <div class="step-arrow">→</div>
+      <div class="step">
+        <div class="step-circle">06</div>
+        <h4>售后优化</h4>
+        <p>卡审免费修改、迭代优化，保障稳定投放</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 底部 CTA ==================== -->
+<section class="cta-section">
+  <div class="container">
+    <h2>让您的品牌投流素材，更懂转化</h2>
+    <p>深耕大健康 3 年，用专业说话</p>
+    <a href="/contact" class="btn btn-primary btn-lg">免费咨询</a>
+  </div>
+</section>
+{% endblock %}

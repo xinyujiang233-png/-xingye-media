@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}星野传媒工作室{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+  <!-- 导航栏 -->
+  <header class="header">
+    <div class="container">
+      <div class="header-inner">
+        <a href="/" class="logo">
+          <img src="{{ url_for('static', filename=company_logo) }}" alt="星野传媒" class="logo-img">
+        </a>
+        <nav class="nav">
+          <a href="/" class="nav-link {% block nav_home %}{% endblock %}">首页</a>
+          <a href="/about" class="nav-link {% block nav_about %}{% endblock %}">关于我们</a>
+          <a href="/services" class="nav-link {% block nav_services %}{% endblock %}">核心业务</a>
+          <a href="/cases" class="nav-link {% block nav_cases %}{% endblock %}">爆款案例</a>
+          <a href="/contact" class="nav-link nav-cta {% block nav_contact %}{% endblock %}">联系我们</a>
+        </nav>
+        <button class="menu-toggle" id="menuToggle">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 移动端菜单 -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="/" class="mobile-link">首页</a>
+    <a href="/about" class="mobile-link">关于我们</a>
+    <a href="/services" class="mobile-link">核心业务</a>
+    <a href="/cases" class="mobile-link">爆款案例</a>
+    <a href="/contact" class="mobile-link">联系我们</a>
+  </div>
+
+  <!-- 主内容 -->
+  <main>{% block content %}{% endblock %}</main>
+
+  <!-- 页脚 -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img src="{{ url_for('static', filename=company_logo) }}" alt="星野传媒" class="footer-logo">
+          <p>做大健康的有效传播</p>
+        </div>
+        <div class="footer-links">
+          <h4>快速导航</h4>
+          <a href="/">首页</a>
+          <a href="/about">关于我们</a>
+          <a href="/services">核心业务</a>
+          <a href="/cases">爆款案例</a>
+        </div>
+        <div class="footer-contact">
+          <h4>联系方式</h4>
+          <p>电话：15980270208</p>
+          <p>微信：15980270208</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 星野传媒工作室 All Rights Reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
